@@ -624,8 +624,8 @@
       '<summary>' + (hero ? '<span class="dimg">' + img(hero) + "</span>" : "") + '<span class="dn"><span class="dl">Day</span><span class="dnum">' + two(d.n) + '</span></span><span class="dh"><span class="dd">' + esc(fmt(dt, { weekday: "long", day: "numeric", month: "long" })) + '</span><span class="dt">' + esc(d.title) + '</span><span class="dm">' + esc(meta) + (noteCount ? " · " + plural(noteCount, "note") : "") + '</span></span><span class="chev" aria-hidden="true"></span></summary>' +
       '<div class="dbody">' + section("Overview", '<p class="lead">' + esc(d.summary) + "</p>" + (!st && d.night ? '<p class="stay-when">Tonight: ' + esc(d.night) + "</p>" : "") +
         (d.wx ? '<p class="wx"><b>Weather</b> <span class="num">' + esc(d.wx.t) + '</span> · ' + esc(d.wx.note) + ' <span class="dim small">Typical for December, not a forecast.</span></p>' : "") +
-        (d.meals ? '<p class="wx"><b>Meals</b> ' + esc(d.meals) + "</p>" : "")) + section("Pack", dayPack(d)) + section("Map", mapBlock(d)) + section("Places", gallery(d)) + section("Travel", travelBlock(d)) + section("Things to do", itemsBlock(d, "do"), "do") + section("Where to eat", itemsBlock(d, "eat"), "eat") + (st ? section("Where to stay", stayBlock(st), "stay") : "") +
-      section("Good to know", flagsBlock(d)) + section("Notes", renderNotes(d.nk || "d" + d.n)) + "</div></details>";
+        (d.meals ? '<p class="wx"><b>Meals</b> ' + esc(d.meals) + "</p>" : "")) + section("Map", mapBlock(d)) + section("Places", gallery(d)) + section("Travel", travelBlock(d)) + section("Things to do", itemsBlock(d, "do"), "do") + section("Where to eat", itemsBlock(d, "eat"), "eat") + (st ? section("Where to stay", stayBlock(st), "stay") : "") +
+      section("Good to know", flagsBlock(d)) + section("Pack", dayPack(d)) + section("Notes", renderNotes(d.nk || "d" + d.n)) + "</div></details>";
   }
   function todayN() {
     var t = new Date(), s = (choices.start || T.start).split("-");
